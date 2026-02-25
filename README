@@ -1,0 +1,13 @@
+How to Run
+1. Start the API Instances
+Open two terminal windows. We will pass the port as a command-line argument.
+	•	Instance 1: mvn spring-boot:run -Dspring-boot.run.arguments="--server.port=8081"
+	•	Instance 2: mvn spring-boot:run -Dspring-boot.run.arguments="--server.port=8082"
+2. Start the Load Balancer
+Run the Load Balancer on the default port (8080):
+	•	mvn spring-boot:run
+3. Test the Setup
+Curl the load balancer multiple times: curl http://localhost:8080/forward
+Expected Output (Alternating):
+	1	{"message": "Hello...", "port": "8081"}
+	2	{"message": "Hello...", "port": "8082"}
